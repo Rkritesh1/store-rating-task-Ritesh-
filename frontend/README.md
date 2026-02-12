@@ -1,70 +1,333 @@
-# Getting Started with Create React App
+Store Rating System
+A full-stack web application that allows users to rate and review stores, with role-based access control for administrators, normal users, and store owners.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Table of Contents
+Features
+Tech Stack
+Project Structure
+Installation
+Configuration
+Database Setup
+Running the Application
+User Roles & Permissions
+API Documentation
+Screenshots
+Contributing
+License
+Features
+For All Users
+Secure JWT-based authentication
+Password hashing with bcrypt
+Password visibility toggle
+Update password functionality
+Secure logout
+For System Administrators
+Dashboard with system statistics
+User management (add, view, filter, sort)
+Store management (add, view, filter, sort)
+Advanced filtering and sorting capabilities
+Total counts for users, stores, and ratings
+For Normal Users
+User registration and login
+Browse all stores
+Search stores by name and address
+Rate stores (1-5 stars)
+Update existing ratings
+View overall store ratings and personal ratings
+For Store Owners
+Personal dashboard
+View average store rating
+See list of users who rated the store
+Rating timestamps
+Tech Stack
+Backend
+Runtime: Node.js with Express.js
+Database: PostgreSQL
+Authentication: JWT (JSON Web Tokens)
+Password Security: bcrypt
+Environment Variables: dotenv
+CORS: cors middleware
+Frontend
+Framework: React.js (Functional Components)
+Routing: React Router DOM
+HTTP Client: Axios
+Styling: Custom CSS
+State Management: React Hooks (useState, useEffect)
+Project Structure
+store-rating-system-main/
+├── backend/
+│   ├── config/
+│   │   └── database.js
+│   ├── controllers/
+│   │   ├── authController.js
+│   │   ├── adminController.js
+│   │   ├── userController.js
+│   │   └── storeOwnerController.js
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   ├── adminRoutes.js
+│   │   ├── userRoutes.js
+│   │   └── storeOwnerRoutes.js
+│   ├── validators/
+│   │   ├── authValidator.js
+│   │   ├── userValidator.js
+│   │   ├── storeValidator.js
+│   │   └── ratingValidator.js
+│   ├── .env
+│   ├── schema.sql
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Admin/
+│   │   │   │   ├── AdminDashboard.js
+│   │   │   │   ├── AdminUsers.js
+│   │   │   │   ├── AdminStores.js
+│   │   │   │   ├── AddUser.js
+│   │   │   │   ├── AddStore.js
+│   │   │   │   └── Admin.css
+│   │   │   ├── User/
+│   │   │   │   ├── UserStores.js
+│   │   │   │   ├── UpdatePassword.js
+│   │   │   │   └── User.css
+│   │   │   ├── StoreOwner/
+│   │   │   │   ├── StoreOwnerDashboard.js
+│   │   │   │   └── StoreOwner.css
+│   │   │   └── Common/
+│   │   │       ├── Navbar.js
+│   │   │       └── Navbar.css
+│   │   ├── pages/
+│   │   │   ├── Login.js
+│   │   │   ├── Signup.js
+│   │   │   └── Auth.css
+│   │   ├── utils/
+│   │   │   ├── api.js
+│   │   │   └── validation.js
+│   │   ├── App.js
+│   │   ├── App.css
+│   │   ├── index.js
+│   │   └── index.css
+│   └── package.json
+│
+└── README.md
+Installation
+Prerequisites
+Node.js (v14 or higher)
+PostgreSQL (v13 or higher)
+npm or yarn
+Clone the Repository
+Backend Setup
+cd backend
+npm install
+Frontend Setup
+cd frontend
+npm install
+Configuration
+Backend Environment Variables
+Create a .env file in the backend directory:
 
-## Available Scripts
+PORT=5000
+DB_USER=postgres
+DB_HOST=localhost
+DB_NAME=store_rating_db
+DB_PASSWORD=your_postgres_password
+DB_PORT=5432
+JWT_SECRET=your_super_secret_jwt_key_change_this_in_production
+Frontend Configuration
+The frontend is configured to connect to http://localhost:5000 by default. To change this, update the API_BASE_URL in frontend/src/utils/api.js.
 
-In the project directory, you can run:
+Database Setup
+Create Database
+psql -U postgres
+CREATE DATABASE store_rating_db;
+\q
+Run Schema
+psql -U postgres -d store_rating_db -f backend/schema.sql
+Generate Admin Password Hash
+cd backend
+node hashPassword.js
+Copy the generated hash and update the INSERT statement in schema.sql, then re-run the schema.
 
-### `npm start`
+Default Admin Credentials
+Email: admin@storerating.com
+Password: Admin@123
+Running the Application
+Start Backend Server
+cd backend
+npm run dev
+Server runs on http://localhost:5000
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Start Frontend Development Server
+cd frontend
+npm start
+Application opens on http://localhost:3000
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+User Roles & Permissions
+System Administrator
+View dashboard statistics
+Manage users (create, view, filter, sort)
+Manage stores (create, view, filter, sort)
+Access to all system features
+Normal User
+Register and login
+Browse stores
+Search stores by name/address
+Submit ratings (1-5 stars)
+Update personal ratings
+View overall and personal ratings
+Store Owner
+View store dashboard
+See average rating
+View list of users who rated the store
+View rating history with timestamps
+API Documentation
+Authentication Endpoints
+POST /api/auth/signup
+Register a new user
 
-### `npm test`
+Request Body:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+{
+  "name": "John Doe Test Account User",
+  "email": "john@example.com",
+  "password": "Test@123",
+  "address": "123 Main Street, City, State 12345"
+}
+POST /api/auth/login
+Login user
 
-### `npm run build`
+Request Body:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+{
+  "email": "john@example.com",
+  "password": "Test@123"
+}
+PUT /api/auth/update-password
+Update password (requires authentication)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Request Body:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+{
+  "currentPassword": "Test@123",
+  "newPassword": "NewTest@456"
+}
+Admin Endpoints
+All admin endpoints require authentication and admin role.
 
-### `npm run eject`
+GET /api/admin/dashboard/stats
+Get dashboard statistics
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+GET /api/admin/users
+Get all users with filtering and sorting
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Query Parameters:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+name - Filter by name
+email - Filter by email
+address - Filter by address
+role - Filter by role
+sortBy - Sort column
+sortOrder - asc/desc
+POST /api/admin/users
+Add new user
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+GET /api/admin/stores
+Get all stores with filtering and sorting
 
-## Learn More
+POST /api/admin/stores
+Add new store
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+User Endpoints
+Require authentication and user role.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+GET /api/user/stores
+Get all stores with search
 
-### Code Splitting
+Query Parameters:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+name - Search by store name
+address - Search by address
+POST /api/user/ratings
+Submit rating
 
-### Analyzing the Bundle Size
+Request Body:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+{
+  "storeId": "uuid-here",
+  "rating": 5
+}
+PUT /api/user/ratings
+Update rating
 
-### Making a Progressive Web App
+Store Owner Endpoints
+GET /api/store-owner/dashboard
+Get store owner dashboard
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Validation Rules
+Name
+0-60 characters
+Required for all users and stores
+Email
+Valid email format
+Unique across the system
+Password
+8-16 characters
+At least 1 uppercase letter
+At least 1 special character (!@#$%^&*(),.?":{}|<>)
+Address
+Maximum 400 characters
+Required field
+Rating
+Integer between 1 and 5
+One rating per user per store
+Login and Signup Page
+Admin Dashboard
+User Store List
+Store Owner Dashboard
+Security Features
+JWT-based authentication
+Password hashing with bcrypt (salt rounds: 10)
+Role-based access control (RBAC)
+Input validation on both frontend and backend
+SQL injection prevention with parameterized queries
+CORS protection
+Protected routes
+Token expiration (24 hours)
+Testing
+Test Credentials
+Admin:
 
-### Advanced Configuration
+Email: admin@storerating.com
+Password: Admin@123
+Test User: Create via signup page
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Sample Test Data
+Valid Name: "John Michael Doe Test Account User" Valid Address: "123 Main Street, Springfield, IL 62701, United States" Valid Password: Test@123
 
-### Deployment
+Contributing
+Contributions are welcome! Please follow these steps:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Fork the repository
+Create a new branch (git checkout -b feature/AmazingFeature)
+Commit your changes (git commit -m 'Add some AmazingFeature')
+Push to the branch (git push origin feature/AmazingFeature)
+Open a Pull Request
+License
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-### `npm run build` fails to minify
+Author
+Your Name
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+GitHub: My GitHub
+LinkedIn: My LinkedIn
+Acknowledgments
+Built as a full-stack coding challenge
+Demonstrates modern web development practices
+Follows industry-standard architecture patterns
+Support
+For support, email riteshkinge81@gmail.com or open an issue in the repository.

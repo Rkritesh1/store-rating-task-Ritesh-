@@ -146,7 +146,7 @@ store-rating-system/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/hhsksonu/store-rating-system.git
+git clone https://github.com/Rkritesh1/store-rating-task-Ritesh-.git
 cd store-rating-system
 ```
 
@@ -355,7 +355,7 @@ Get store owner dashboard
 ## Validation Rules
 
 ### Name
-- 20-60 characters
+- 0-60 characters
 - Required for all users and stores
 
 ### Email
@@ -380,29 +380,21 @@ Get store owner dashboard
 ### Login and Signup Page
 Clean and modern login interface with password visibility toggle.
 
-![Login Page](screenshots/login.png)
-![Signup Page](screenshots/signup.png)
-
 ---
 
 ### Admin Dashboard
 Overview of system statistics and quick action buttons.
 
-![Admin Dashboard](screenshots/admin-dashboard.png)
 
 ---
 
 ### User Store List
 Browse and rate stores with search functionality.
 
-![User Store List](screenshots/user-store-list.png)
-
 ---
 
 ### Store Owner Dashboard
 View average ratings and customer feedback.
-
-![Store Owner Dashboard](screenshots/store-owner-dashboard.png)
 
 
 ## Security Features
@@ -433,15 +425,6 @@ Create via signup page
 **Valid Address:** "123 Main Street, Springfield, IL 62701, United States"
 **Valid Password:** Test@123
 
-## Contributing
-
-Contributions are welcome! Please follow these steps:
-
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
 
 ## License
 
@@ -449,9 +432,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Author
 
-**Your Name**
-- GitHub: [My GitHub](https://github.com/hhsksonu)
-- LinkedIn: [My LinkedIn](https://linkedin.com/in/hhsksonu)
 
 ## Acknowledgments
 
@@ -459,10 +439,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Demonstrates modern web development practices
 - Follows industry-standard architecture patterns
 
-## Support
 
-For support, email sonukumaryz463@gmail.com or open an issue in the repository.
-
----
-
-**⭐ If you found this project helpful, please give it a star!**
