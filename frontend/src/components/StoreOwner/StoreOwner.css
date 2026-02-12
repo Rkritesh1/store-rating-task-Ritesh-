@@ -1,0 +1,66 @@
+.store-info-card {
+    border-radius: 20px;
+    border: 1px solid #adc3d8;
+    background:
+        linear-gradient(150deg, rgba(255, 255, 255, 0.14), transparent),
+        linear-gradient(125deg, #1b334d 0%, #2a4f73 55%, #355c80 100%);
+    color: #f1f7ff;
+    box-shadow: var(--shadow-strong);
+    padding: clamp(22px, 3.5vw, 34px);
+    margin-bottom: 22px;
+}
+
+.store-info-card h2 {
+    margin: 0 0 14px;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.average-rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.rating-label {
+    font-size: 0.98rem;
+    color: #dce8f7;
+}
+
+.rating-value {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    padding: 7px 14px;
+    font-size: 1.03rem;
+    font-weight: 800;
+}
+
+.ratings-section {
+    padding: 22px;
+}
+
+.ratings-section h3 {
+    margin: 0 0 14px;
+}
+
+.no-ratings {
+    margin: 0;
+    text-align: center;
+    color: var(--text-soft);
+    padding: 26px;
+}
+
+.rating-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 10px;
+    border: 1px solid #f0c9af;
+    background: #fff4e9;
+    color: #8f4f29;
+    font-weight: 700;
+    font-size: 0.82rem;
+}

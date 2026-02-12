@@ -1,0 +1,150 @@
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg, #fffefb 0%, #fff3e7 100%);
+    box-shadow: var(--shadow-soft);
+    padding: 22px;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: -35px;
+    top: -35px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(211, 101, 47, 0.17) 0%, rgba(211, 101, 47, 0) 70%);
+}
+
+.stat-card h3 {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.86rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.stat-number {
+    margin: 8px 0 0;
+    color: #1c2f45;
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.btn-action {
+    border: 1px solid #2d4a67;
+    border-radius: 14px;
+    padding: 14px;
+    color: #ecf4ff;
+    background: linear-gradient(120deg, #1e3b58 0%, #27496c 100%);
+    box-shadow: 0 14px 24px rgba(31, 61, 91, 0.24);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+.filters-section {
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+.filters-section h3 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid;
+}
+
+.role-admin {
+    background: #fff2f1;
+    color: #8f2d28;
+    border-color: #f3bbb7;
+}
+
+.role-user {
+    background: #edf6ff;
+    color: #27496c;
+    border-color: #b8d6f2;
+}
+
+.role-store_owner {
+    background: #ecfff4;
+    color: #156a42;
+    border-color: #9fd6b6;
+}
+
+.rating-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 4px 11px;
+    background: #fff4ea;
+    border: 1px solid #ecc6aa;
+    color: #9c562e;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.form-card {
+    padding: 26px;
+}
+
+.form-card h3 {
+    margin: 18px 0 10px;
+    color: #1e344a;
+    font-size: 0.96rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.form-card h3:first-child {
+    margin-top: 0;
+}
